@@ -7,7 +7,11 @@ authors = [
     { name = "VakaVenkatesh", email = "venkatesh22210@gmail.com" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "groq",
+    "python-dotenv",
+    "streamlit",
+]
 
 [project.scripts]
 shopping-agent = "shopping_agent:main"
