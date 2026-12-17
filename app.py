@@ -1,12 +1,31 @@
 """ShopAssist - simple Streamlit UI.   Run:  streamlit run app.py
 Enter a ticket ID (e.g. T00042) to resolve it, or just chat. Type 0 to start over."""
+import os
 import re
 
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 import agent
 import tools
 from db import init_db, query_one
+
+
+def configure_groq_api_key():
+    if os.getenv("GROQ_API_KEY") or os.getenv("groq_api_key"):
+        return
+
+    try:
+        key = st.secrets["GROQ_API_KEY"]
+    except (KeyError, StreamlitSecretNotFoundError):
+        return
+
+    if not isinstance(key, str) or not key.strip():
+        raise ValueError("GROQ_API_KEY in Streamlit secrets must be a non-empty string.")
+    os.environ["GROQ_API_KEY"] = key.strip()
+
+
+configure_groq_api_key()
 
 
 @st.cache_resource
