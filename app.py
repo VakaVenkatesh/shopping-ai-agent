@@ -6,7 +6,15 @@ import streamlit as st
 
 import agent
 import tools
-from db import query_one
+from db import init_db, query_one
+
+
+@st.cache_resource
+def initialize_database():
+    init_db()
+
+
+initialize_database()
 
 st.title("ShopAssist")
 st.caption("Enter a ticket ID like T00042 to resolve it, or just chat. "
